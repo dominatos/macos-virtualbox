@@ -1,0 +1,19 @@
+INSTRUCTIONS.md
+prompt.txt
+
+# macOS installation files (created by macos-guest-virtualbox.sh)
+*.efi
+*.chunklist
+*.dmg
+*.vdi
+*.viso
+*.pkg
+*.plist
+*.part*
+AppleSupport-*.zip
+
+# macOS VM config files
+macOS_*.bin
+macOS_*.txt
+macOS_*.nsh
+macOS.vdi
