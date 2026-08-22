@@ -7,10 +7,12 @@
 #   ./clean-repo.sh         # Remove untracked files
 #   ./clean-repo.sh -n      # Dry-run: show what would be removed
 #   ./clean-repo.sh -x      # Also remove git-ignored files
+#   ./clean-repo.sh -p      # Post-install: remove installer artifacts, keep running VM
 #
 # Flags:
 #   -n   Dry-run mode (no changes made)
 #   -x   Include git-ignored files in cleanup
+#   -p   Post-install cleanup (removes installer files, keeps macOS.vdi)
 #   -h   Show this help message
 #
 
@@ -19,6 +21,7 @@ set -euo pipefail
 # ── Defaults ────────────────────────────────────────────────────────
 DRY_RUN=0
 CLEAN_IGNORED=0
+POST_INSTALL=0
 
 # ── Functions ───────────────────────────────────────────────────────
 usage() {
@@ -28,12 +31,17 @@ Usage: clean-repo.sh [OPTIONS]
 Options:
   -n    Dry-run mode (show what would be removed without deleting)
   -x    Also remove git-ignored files
+  -p    Post-install cleanup (remove installer artifacts, keep macOS.vdi)
   -h    Show this help message
 
 Removes untracked files from the repository while preserving:
   - Tracked files (LICENSE, README.md, macos-guest-virtualbox.sh)
   - INSTRUCTIONS.md
   - prompt.txt
+
+The -p flag removes all git-ignored files EXCEPT macOS.vdi (the running VM),
+including: installer parts, .pkg, bootable installer VDI, base system VDI,
+.dmg, .chunklist, .plist, .viso, .bin, .txt, .nsh, .zip, .efi files.
 EOF
     exit 0
 }
@@ -44,10 +52,11 @@ die() {
 }
 
 # ── Parse arguments ─────────────────────────────────────────────────
-while getopts ":nxh" opt; do
+while getopts ":nxph" opt; do
     case ${opt} in
         n) DRY_RUN=1 ;;
         x) CLEAN_IGNORED=1 ;;
+        p) POST_INSTALL=1 ;;
         h) usage ;;
         :) die "Option -${OPTARG} requires an argument" ;;
         \?) die "Unknown option: -${OPTARG}" ;;
@@ -69,8 +78,12 @@ GIT_CLEAN_ARGS+=(--exclude='prompt.txt')
 GIT_CLEAN_ARGS+=(--exclude='clean-repo.sh')
 GIT_CLEAN_ARGS+=(--exclude='.gitignore')
 
+# Post-install mode: remove all git-ignored installer artifacts but keep macOS.vdi
+if (( POST_INSTALL )); then
+    GIT_CLEAN_ARGS+=(-x)
+    GIT_CLEAN_ARGS+=(--exclude='macOS.vdi')
 # Optionally include git-ignored files
-if (( CLEAN_IGNORED )); then
+elif (( CLEAN_IGNORED )); then
     GIT_CLEAN_ARGS+=(-x)
 fi
 
