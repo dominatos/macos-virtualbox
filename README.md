@@ -45,6 +45,24 @@ The script is designed for x86 CPU Mac hardware. macOS guests on VirtualBox are 
 
 The virtual machine may be upgraded to the latest macOS Big Sur (11) and macOS Monterey (12) versions through Software Update. Big Sur may be installed in-place. Monterey may require attaching another volume to the virtual machine and selecting the volume as the installation target, otherwise the upgrade is prone to failing and entering a boot loop.
 
+### Updating macOS 10.15 (Catalina)
+
+To enable the ability to update macOS 10.15 in VirtualBox, you may need to apply the following extra data configurations (assuming your VM name is "macOS"):
+
+```bash
+VBoxManage setextradata "macOS" "VBoxInternal/TM/TSCMode" "RealTSCOffset"
+VBoxManage setextradata "macOS" "VBoxInternal/Devices/smc/0/Config/GetKeyFromRealSMC" 1
+VBoxManage setextradata "macOS" "VBoxInternal/Devices/efi/0/Config/DmiSystemProduct" "MacBookPro14,3"
+```
+
+To make the boot persistent from the EFI Boot Maintenance Manager (no shell needed), you can register a permanent NVRAM entry directly:
+
+1. Go to the Boot Maintenance Manager main menu.
+2. Go to **Boot Options** → **Add Boot Option**.
+3. It will show you the same file browser. Navigate to: `macOS` → `System` → `Library` → `CoreServices` → select `boot.efi`.
+4. It will prompt you for a description. Type `macOS` (or anything) and save.
+5. Back out to **Boot Manager**, and your new entry should now be selectable directly. It becomes the default and persists across reboots (you may also set the boot order in **Change Boot Order**).
+
 ### Performance and deployment
 
 After successfully creating a working macOS virtual machine, consider importing it into more performant virtualization software, or packaging it for configuration management platforms for automated deployment. These virtualization and deployment applications require additional configuration that is beyond the scope of the script.
