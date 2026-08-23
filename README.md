@@ -41,15 +41,7 @@ The scope of the script is completing a default macOS install process on Virtual
 
 The script is designed for x86 CPU Mac hardware. macOS guests on VirtualBox are generally incompatible with other CPU models. If the guest macOS boot process hangs on “LoadKernelFromStream”, “EndRandomSeed”, or "EXITBS", see the [documentation command](#documentation) regarding VirtualBox CPU profiles and [CPUID settings](https://www.virtualbox.org/manual/ch08.html#vboxmanage-modifyvm-teleport). Some CPU models released in 2020 and later may fail to start or complete the installer, and may require manually adjusting the CPUID settings.
 
-### Upgrading to Big Sur and Monterey 
 
-The virtual machine may be upgraded to the latest macOS Big Sur (11) and macOS Monterey (12) versions through Software Update. Big Sur may be installed in-place. Monterey may require attaching another volume to the virtual machine and selecting the volume as the installation target, otherwise the upgrade is prone to failing and entering a boot loop.
-
-To download the full installer for Monterey (e.g., version 12.7.6), you can run the following command in the macOS Terminal:
-
-```bash
-sudo softwareupdate --fetch-full-installer --full-installer-version 12.7.6
-```
 
 ### Updating macOS 10.15 (Catalina)
 
