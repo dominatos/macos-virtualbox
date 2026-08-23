@@ -45,6 +45,12 @@ The script is designed for x86 CPU Mac hardware. macOS guests on VirtualBox are 
 
 The virtual machine may be upgraded to the latest macOS Big Sur (11) and macOS Monterey (12) versions through Software Update. Big Sur may be installed in-place. Monterey may require attaching another volume to the virtual machine and selecting the volume as the installation target, otherwise the upgrade is prone to failing and entering a boot loop.
 
+To download the full installer for Monterey (e.g., version 12.7.6), you can run the following command in the macOS Terminal:
+
+```bash
+sudo softwareupdate --fetch-full-installer --full-installer-version 12.7.6
+```
+
 ### Updating macOS 10.15 (Catalina)
 
 To enable the ability to update macOS 10.15 in VirtualBox, you may need to apply the following extra data configurations (assuming your VM name is "macOS"):
